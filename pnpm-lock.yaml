@@ -16,8 +16,8 @@ importers:
         specifier: ^2.5
         version: 2.6.12
       '@nikovirtala/projen-constructs':
-        specifier: 0.5.21
-        version: 0.5.21(@mrgrain/cdk-esbuild@5.10.0(aws-cdk-lib@2.227.0(constructs@10.8.1))(constructs@10.8.1))(constructs@10.8.1)(projen@0.105.46(constructs@10.8.1))
+        specifier: 0.5.23
+        version: 0.5.23(@mrgrain/cdk-esbuild@5.10.0(aws-cdk-lib@2.227.0(constructs@10.8.1))(constructs@10.8.1))(constructs@10.8.1)(projen@0.105.46(constructs@10.8.1))
       '@types/aws-lambda':
         specifier: ^8.10.166
         version: 8.10.166
@@ -628,8 +628,8 @@ packages:
       aws-cdk-lib: ^2.51.0
       constructs: ^10.5.0
 
-  '@nikovirtala/projen-constructs@0.5.21':
-    resolution: {integrity: sha512-t2A1bvyaaZOX7h5910udQ7/4e4F3oy3LFbgFJHAilh2tw3CmdAHB57rUr0J+Q791QiIANtOlAwOmMwoxuB6bZw==}
+  '@nikovirtala/projen-constructs@0.5.23':
+    resolution: {integrity: sha512-OJ5fq003o6jXzjIgQLDA5clcieqw9edK9N4kh2wPDJMoP/hiXh6Vsqecr/+lHXmQM979uFpcSuHLtPvZZqmAYw==}
     engines: {node: '>= 26.13.1'}
     peerDependencies:
       '@mrgrain/cdk-esbuild': ^5.8.5
@@ -2298,7 +2298,7 @@ snapshots:
     optionalDependencies:
       esbuild: 0.28.2
 
-  '@nikovirtala/projen-constructs@0.5.21(@mrgrain/cdk-esbuild@5.10.0(aws-cdk-lib@2.227.0(constructs@10.8.1))(constructs@10.8.1))(constructs@10.8.1)(projen@0.105.46(constructs@10.8.1))':
+  '@nikovirtala/projen-constructs@0.5.23(@mrgrain/cdk-esbuild@5.10.0(aws-cdk-lib@2.227.0(constructs@10.8.1))(constructs@10.8.1))(constructs@10.8.1)(projen@0.105.46(constructs@10.8.1))':
     dependencies:
       '@mrgrain/cdk-esbuild': 5.10.0(aws-cdk-lib@2.227.0(constructs@10.8.1))(constructs@10.8.1)
       constructs: 10.8.1
