@@ -44,7 +44,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5",
-    "@nikovirtala/projen-constructs": "0.5.23",
+    "@nikovirtala/projen-constructs": "0.5.24",
     "@types/aws-lambda": "^8.10.166",
     "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5",
