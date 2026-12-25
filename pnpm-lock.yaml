@@ -40,20 +40,20 @@ importers:
         specifier: ^0.28.2
         version: 0.28.2
       jsii:
-        specifier: ~5.9.0
-        version: 5.9.67(supports-color@7.2.0)
+        specifier: ~6.0.3
+        version: 6.0.29(supports-color@7.2.0)
       jsii-diff:
         specifier: ^1.501.0
         version: 1.501.0(supports-color@7.2.0)
       jsii-docgen:
         specifier: ^10.5.0
-        version: 10.14.0(jsii-rosetta@5.9.81(supports-color@7.2.0))
+        version: 10.14.0(jsii-rosetta@6.0.31(supports-color@7.2.0))
       jsii-pacmak:
         specifier: ^1.145.0
-        version: 1.145.0(jsii-rosetta@5.9.81(supports-color@7.2.0))
+        version: 1.145.0(jsii-rosetta@6.0.31(supports-color@7.2.0))
       jsii-rosetta:
-        specifier: ~5.9.0
-        version: 5.9.81(supports-color@7.2.0)
+        specifier: ~6.0.3
+        version: 6.0.31(supports-color@7.2.0)
       projen:
         specifier: 0.105.46
         version: 0.105.46(constructs@10.8.1)
@@ -1337,13 +1337,13 @@ packages:
     resolution: {integrity: sha512-l0ZW/PRKqiLfIvGvkIUj2MCF3Z2yBH8iTN8KihuZ3yY5JD3dyrWyPzNdt9n85tigavJLibFHZjLw7WVb/kTbIw==}
     hasBin: true
 
-  jsii-rosetta@5.9.81:
-    resolution: {integrity: sha512-z9Ajb3XnVbo89jPTG19jEXXUsO4Il9mGat9TZFd8lCJ4mb76GsgW34wzO5/97/Yz5E5MsxvNlJwTDMrU7uWJ9Q==}
+  jsii-rosetta@6.0.31:
+    resolution: {integrity: sha512-BUnRr8S7CBxQjjO/hB4493+4eG6BGKrsAmZDhrY717HJCP3GrFWsxWMoAdAnp1E8TsYdVcaJOuSA4eMIpkl/4g==}
     engines: {node: '>= 22.13.0'}
     hasBin: true
 
-  jsii@5.9.67:
-    resolution: {integrity: sha512-HNv0mCdqytONVO/Hga6upyBHriZDAWdhT6Gt54Yq5Fx7PfFGiWpb4huAEaIpnUiGIaEV4HCot5k0WImxgM1B7Q==}
+  jsii@6.0.29:
+    resolution: {integrity: sha512-imTyvnoTjeg6fxtot9vO/vPLVLu0lnYbHSTIfxw4I7ic6CP0i5F5Coy3Hjb0f9uc8Us9JBdu5Veg4RAGEGHR/g==}
     engines: {node: '>= 20.16.0'}
     hasBin: true
 
@@ -1641,11 +1641,6 @@ packages:
   tsx@4.23.16:
     resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
-    hasBin: true
-
-  typescript@5.9.3:
-    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
-    engines: {node: '>=14.17'}
     hasBin: true
 
   typescript@6.0.3:
@@ -3021,19 +3016,19 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  jsii-docgen@10.14.0(jsii-rosetta@5.9.81(supports-color@7.2.0)):
+  jsii-docgen@10.14.0(jsii-rosetta@6.0.31(supports-color@7.2.0)):
     dependencies:
       '@jsii/spec': 1.501.0
       case: 1.6.3
       fast-glob: 3.3.3
       fs-extra: 10.1.0
       jsii-reflect: 1.501.0
-      jsii-rosetta: 5.9.81(supports-color@7.2.0)
+      jsii-rosetta: 6.0.31(supports-color@7.2.0)
       json-stream-stringify: 3.1.7
       semver: 7.8.6
       yargs: 16.2.2
 
-  jsii-pacmak@1.145.0(jsii-rosetta@5.9.81(supports-color@7.2.0)):
+  jsii-pacmak@1.145.0(jsii-rosetta@6.0.31(supports-color@7.2.0)):
     dependencies:
       '@jsii/check-node': 1.501.0
       '@jsii/spec': 1.501.0
@@ -3043,7 +3038,7 @@ snapshots:
       escape-string-regexp: 4.0.0
       fs-extra: 10.1.0
       jsii-reflect: 1.501.0
-      jsii-rosetta: 5.9.81(supports-color@7.2.0)
+      jsii-rosetta: 6.0.31(supports-color@7.2.0)
       semver: 7.8.6
       spdx-license-list: 6.12.0
       xmlbuilder: 15.1.1
@@ -3058,7 +3053,7 @@ snapshots:
       oo-ascii-tree: 1.501.0
       yargs: 17.7.3
 
-  jsii-rosetta@5.9.81(supports-color@7.2.0):
+  jsii-rosetta@6.0.31(supports-color@7.2.0):
     dependencies:
       '@jsii/check-node': 1.501.0
       '@jsii/spec': 1.501.0
@@ -3066,17 +3061,17 @@ snapshots:
       chalk: 4.1.2
       commonmark: 0.31.2
       fast-glob: 3.3.3
-      jsii: 5.9.67(supports-color@7.2.0)
+      jsii: 6.0.29(supports-color@7.2.0)
       semver: 7.8.6
       semver-intersect: 1.5.0
       stream-json: 3.9.1
-      typescript: 5.9.3
+      typescript: 6.0.3
       workerpool: 6.5.1
       yargs: 17.7.3
     transitivePeerDependencies:
       - supports-color
 
-  jsii@5.9.67(supports-color@7.2.0):
+  jsii@6.0.29(supports-color@7.2.0):
     dependencies:
       '@jsii/check-node': 1.144.0
       '@jsii/spec': 1.144.0
@@ -3088,7 +3083,7 @@ snapshots:
       semver-intersect: 1.5.0
       sort-json: 2.0.1
       spdx-license-list: 6.12.0
-      typescript: 5.9.3
+      typescript: 6.0.3
       yargs: 17.7.3
     transitivePeerDependencies:
       - supports-color
@@ -3384,8 +3379,6 @@ snapshots:
       esbuild: 0.28.2
     optionalDependencies:
       fsevents: 2.3.3
-
-  typescript@5.9.3: {}
 
   typescript@6.0.3: {}
 

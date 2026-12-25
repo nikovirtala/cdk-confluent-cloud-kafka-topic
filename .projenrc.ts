@@ -1,4 +1,4 @@
-import { AwsCdkConstructLibraryProject } from "@nikovirtala/projen-constructs";
+import { AwsCdkConstructLibraryProject, defaults } from "@nikovirtala/projen-constructs";
 import { awscdk } from "projen";
 
 const project = new AwsCdkConstructLibraryProject({
@@ -8,6 +8,11 @@ const project = new AwsCdkConstructLibraryProject({
     defaultReleaseBranch: "main",
     devDeps: ["@nikovirtala/projen-constructs", "@types/aws-lambda", "@types/node"],
     bundledDeps: ["@aws-sdk/client-secrets-manager"],
+    /*
+     * The library applies its jsii default (which follows its TypeScript version) to JsiiProject
+     * only, so AwsCdkConstructLibraryProject would fall back to projen's ~5.9.0. Take the library's.
+     */
+    jsiiVersion: defaults.jsiiVersion,
     lambdaOptions: { runtime: awscdk.LambdaRuntime.NODEJS_24_X },
     name: "cdk-confluent-cloud-kafka-topic",
     /*
