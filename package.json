@@ -45,20 +45,20 @@
   "devDependencies": {
     "@biomejs/biome": "^2.5",
     "@nikovirtala/projen-constructs": "0.5.21",
-    "@types/aws-lambda": "^8.10.159",
-    "@types/node": "^24",
+    "@types/aws-lambda": "^8.10.166",
+    "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5",
     "aws-cdk-lib": "2.227.0",
     "commit-and-tag-version": "^13",
     "constructs": "10.8.1",
-    "esbuild": "^0.25.12",
+    "esbuild": "^0.28.2",
     "jsii": "~5.9.0",
-    "jsii-diff": "^1.119.0",
+    "jsii-diff": "^1.501.0",
     "jsii-docgen": "^10.5.0",
-    "jsii-pacmak": "^1.119.0",
+    "jsii-pacmak": "^1.145.0",
     "jsii-rosetta": "~5.9.0",
     "projen": "0.105.46",
-    "tsx": "^4.20.6",
+    "tsx": "^4.23.16",
     "typescript": "6.0.3",
     "vitest": "^5"
   },
@@ -67,7 +67,7 @@
     "constructs": "^10.8.1"
   },
   "dependencies": {
-    "@aws-sdk/client-secrets-manager": "^3.936.0"
+    "@aws-sdk/client-secrets-manager": "^3.1197.0"
   },
   "bundledDependencies": [
     "@aws-sdk/client-secrets-manager"

@@ -4,6 +4,8 @@
 
 ### ConfluentKafkaTopic <a name="ConfluentKafkaTopic" id="cdk-confluent-cloud-kafka-topic.ConfluentKafkaTopic"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 CDK Construct for creating and managing Kafka topics in Confluent Cloud.
 
 This construct uses a Lambda-backed custom resource to interact with the
