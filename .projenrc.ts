@@ -1,4 +1,5 @@
-import { AwsCdkConstructLibraryProject } from "@nikovirtala/projen-constructs";
+import { AwsCdkConstructLibraryProject, defaults } from "@nikovirtala/projen-constructs";
+import { awscdk } from "projen";
 
 const project = new AwsCdkConstructLibraryProject({
     author: "Niko Virtala",
@@ -7,10 +8,27 @@ const project = new AwsCdkConstructLibraryProject({
     defaultReleaseBranch: "main",
     devDeps: ["@nikovirtala/projen-constructs", "@types/aws-lambda", "@types/node"],
     bundledDeps: ["@aws-sdk/client-secrets-manager"],
-    jsiiVersion: "~5.9.0",
+    /*
+     * The library applies its jsii default (which follows its TypeScript version) to JsiiProject
+     * only, so AwsCdkConstructLibraryProject would fall back to projen's ~5.9.0. Take the library's.
+     */
+    jsiiVersion: defaults.jsiiVersion,
+    lambdaOptions: { runtime: awscdk.LambdaRuntime.NODEJS_24_X },
     name: "cdk-confluent-cloud-kafka-topic",
+    /*
+     * pnpm skips an install when its workspace state file says node_modules is current. The upgrade
+     * task runs `pnpm update`, which raises specifiers in package.json and pnpm-lock.yaml, and the
+     * synth after it writes package.json back. The install that follows is then skipped and leaves
+     * pnpm-lock.yaml out of step with package.json, which fails `pnpm i --frozen-lockfile`.
+     * https://pnpm.io/settings#optimisticrepeatinstall
+     */
+    pnpmOptions: {
+        workspaceYamlOptions: {
+            optimisticRepeatInstall: false,
+        },
+    },
     projenrcTs: true,
-    repositoryUrl: "https://github.com/niko.virtala/cdk-confluent-cloud-kafka-topic.git",
+    repositoryUrl: "https://github.com/nikovirtala/cdk-confluent-cloud-kafka-topic.git",
 
     // deps: [],                /* Runtime dependencies of this module. */
     // description: undefined,  /* The description is just a string that helps people understand the purpose of the package. */

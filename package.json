@@ -2,39 +2,40 @@
   "name": "cdk-confluent-cloud-kafka-topic",
   "repository": {
     "type": "git",
-    "url": "https://github.com/niko.virtala/cdk-confluent-cloud-kafka-topic.git"
+    "url": "https://github.com/nikovirtala/cdk-confluent-cloud-kafka-topic.git"
   },
   "scripts": {
-    "biome": "npx projen biome",
-    "build": "npx projen build",
-    "bump": "npx projen bump",
-    "bundle": "npx projen bundle",
-    "bundle:confluent-topic-handler.lambda": "npx projen bundle:confluent-topic-handler.lambda",
-    "bundle:confluent-topic-handler.lambda:watch": "npx projen bundle:confluent-topic-handler.lambda:watch",
-    "clobber": "npx projen clobber",
-    "compat": "npx projen compat",
-    "compile": "npx projen compile",
-    "default": "npx projen default",
-    "docgen": "npx projen docgen",
-    "eject": "npx projen eject",
-    "generate:types": "npx projen generate:types",
-    "homebrew:bundle": "npx projen homebrew:bundle",
-    "install:homebrew": "npx projen install:homebrew",
-    "mise:trust": "npx projen mise:trust",
-    "package": "npx projen package",
-    "package-all": "npx projen package-all",
-    "package:js": "npx projen package:js",
-    "post-compile": "npx projen post-compile",
-    "post-upgrade": "npx projen post-upgrade",
-    "pre-compile": "npx projen pre-compile",
-    "release": "npx projen release",
-    "test": "npx projen test",
-    "test:update": "npx projen test:update",
-    "test:watch": "npx projen test:watch",
-    "unbump": "npx projen unbump",
-    "upgrade": "npx projen upgrade",
-    "watch": "npx projen watch",
-    "projen": "npx projen"
+    "biome": "projen biome",
+    "build": "projen build",
+    "bump": "projen bump",
+    "bump:releasable-commits": "projen bump:releasable-commits",
+    "bundle": "projen bundle",
+    "bundle:confluent-topic-handler.lambda": "projen bundle:confluent-topic-handler.lambda",
+    "bundle:confluent-topic-handler.lambda:watch": "projen bundle:confluent-topic-handler.lambda:watch",
+    "clobber": "projen clobber",
+    "compat": "projen compat",
+    "compile": "projen compile",
+    "default": "projen default",
+    "docgen": "projen docgen",
+    "eject": "projen eject",
+    "generate:types": "projen generate:types",
+    "homebrew:bundle": "projen homebrew:bundle",
+    "install:homebrew": "projen install:homebrew",
+    "mise:trust": "projen mise:trust",
+    "package": "projen package",
+    "package-all": "projen package-all",
+    "package:js": "projen package:js",
+    "post-compile": "projen post-compile",
+    "post-upgrade": "projen post-upgrade",
+    "pre-compile": "projen pre-compile",
+    "release": "projen release",
+    "test": "projen test",
+    "test:update": "projen test:update",
+    "test:watch": "projen test:watch",
+    "unbump": "projen unbump",
+    "upgrade": "projen upgrade",
+    "watch": "projen watch",
+    "projen": "projen"
   },
   "author": {
     "name": "Niko Virtala",
@@ -42,31 +43,31 @@
     "organization": false
   },
   "devDependencies": {
-    "@biomejs/biome": "^2",
-    "@nikovirtala/projen-constructs": "^0.2.13",
-    "@types/aws-lambda": "^8.10.159",
-    "@types/node": "^24",
-    "@vitest/coverage-v8": "^4",
+    "@biomejs/biome": "^2.5",
+    "@nikovirtala/projen-constructs": "0.5.21",
+    "@types/aws-lambda": "^8.10.166",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5",
     "aws-cdk-lib": "2.227.0",
-    "commit-and-tag-version": "^12",
-    "constructs": "10.4.3",
-    "esbuild": "^0.25.12",
-    "jsii": "~5.9.0",
-    "jsii-diff": "^1.119.0",
+    "commit-and-tag-version": "^13",
+    "constructs": "10.8.1",
+    "esbuild": "^0.28.2",
+    "jsii": "~6.0.3",
+    "jsii-diff": "^1.501.0",
     "jsii-docgen": "^10.5.0",
-    "jsii-pacmak": "^1.119.0",
-    "jsii-rosetta": "~5.9.0",
-    "projen": "^0.98.17",
-    "tsx": "^4.20.6",
-    "typescript": "5.9.3",
-    "vitest": "^4"
+    "jsii-pacmak": "^1.145.0",
+    "jsii-rosetta": "~6.0.3",
+    "projen": "0.105.46",
+    "tsx": "^4.23.16",
+    "typescript": "6.0.3",
+    "vitest": "^5"
   },
   "peerDependencies": {
     "aws-cdk-lib": "^2.227.0",
-    "constructs": "^10.4.3"
+    "constructs": "^10.8.1"
   },
   "dependencies": {
-    "@aws-sdk/client-secrets-manager": "^3.936.0"
+    "@aws-sdk/client-secrets-manager": "^3.1197.0"
   },
   "bundledDependencies": [
     "@aws-sdk/client-secrets-manager"
@@ -76,23 +77,29 @@
     "cdk"
   ],
   "engines": {
-    "node": ">= 24.11.1"
+    "node": ">= 26.13.1"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.16.1",
+      "onFail": "ignore"
+    }
   },
   "main": "lib/index.js",
   "license": "Apache-2.0",
+  "stability": "stable",
   "publishConfig": {
     "access": "public"
   },
   "version": "0.0.0",
+  "packageManager": "pnpm@12.16.1",
   "types": "lib/index.d.ts",
-  "stability": "stable",
   "jsii": {
     "outdir": "dist",
     "targets": {},
-    "tsc": {
-      "outDir": "lib",
-      "rootDir": "src"
-    }
+    "tsconfig": "tsconfig.json",
+    "validateTsconfig": "strict"
   },
-  "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run \"npx projen\"."
+  "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run \"pnpm exec projen\"."
 }

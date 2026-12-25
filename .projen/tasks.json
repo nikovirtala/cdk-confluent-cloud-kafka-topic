@@ -1,11 +1,20 @@
 {
+  "manifestVersion": 3,
+  "env": {
+    "PATH": "$(pnpm -c exec \"node --print process.env.PATH\")"
+  },
   "tasks": {
     "biome": {
       "name": "biome",
       "description": "Runs Biome against the codebase",
       "steps": [
         {
-          "exec": "biome check --no-errors-on-unmatched --write",
+          "execArgs": [
+            "biome",
+            "check",
+            "--no-errors-on-unmatched",
+            "--write"
+          ],
           "receiveArgs": true
         }
       ]
@@ -43,14 +52,36 @@
         "BUMPFILE": "dist/version.txt",
         "RELEASETAG": "dist/releasetag.txt",
         "RELEASE_TAG_PREFIX": "",
-        "BUMP_PACKAGE": "commit-and-tag-version@^12"
+        "BUMP_PACKAGE": "commit-and-tag-version@^13"
       },
       "steps": [
         {
-          "builtin": "release/bump-version"
+          "builtin": "release/resolve-latest-tag",
+          "outputEnv": "LATEST_TAG"
+        },
+        {
+          "spawn": "bump:releasable-commits",
+          "outputEnv": "RELEASABLE_COMMITS",
+          "condition": "git rev-parse --verify --quiet \"refs/tags/$LATEST_TAG\""
+        },
+        {
+          "builtin": "release/suggest-version-bump",
+          "outputEnv": "SUGGESTED_BUMP"
+        },
+        {
+          "builtin": "release/apply-version-bump"
         }
       ],
-      "condition": "git log --oneline -1 | grep -qv \"chore(release):\""
+      "condition": "git log --oneline -1 | grep -v \"chore(release):\" > /dev/null"
+    },
+    "bump:releasable-commits": {
+      "name": "bump:releasable-commits",
+      "description": "Print the releasable commits since the latest release",
+      "steps": [
+        {
+          "exec": "git log --oneline $LATEST_TAG..HEAD"
+        }
+      ]
     },
     "bundle": {
       "name": "bundle",
@@ -66,7 +97,17 @@
       "description": "Create a JavaScript bundle from src/confluent-topic-handler.lambda.ts",
       "steps": [
         {
-          "exec": "esbuild --bundle src/confluent-topic-handler.lambda.ts --target=\"node22\" --platform=\"node\" --outfile=\"assets/confluent-topic-handler.lambda/index.js\" --tsconfig=\"tsconfig.dev.json\" --external:@aws-sdk/*"
+          "execArgs": [
+            "esbuild",
+            "--bundle",
+            "src/confluent-topic-handler.lambda.ts",
+            "--target=node24",
+            "--platform=node",
+            "--outfile=assets/confluent-topic-handler.lambda/index.js",
+            "--packages=bundle",
+            "--tsconfig=test/tsconfig.json",
+            "--external:@aws-sdk/*"
+          ]
         }
       ]
     },
@@ -75,7 +116,18 @@
       "description": "Continuously update the JavaScript bundle from src/confluent-topic-handler.lambda.ts",
       "steps": [
         {
-          "exec": "esbuild --bundle src/confluent-topic-handler.lambda.ts --target=\"node22\" --platform=\"node\" --outfile=\"assets/confluent-topic-handler.lambda/index.js\" --tsconfig=\"tsconfig.dev.json\" --external:@aws-sdk/* --watch"
+          "execArgs": [
+            "esbuild",
+            "--bundle",
+            "src/confluent-topic-handler.lambda.ts",
+            "--target=node24",
+            "--platform=node",
+            "--outfile=assets/confluent-topic-handler.lambda/index.js",
+            "--packages=bundle",
+            "--tsconfig=test/tsconfig.json",
+            "--external:@aws-sdk/*",
+            "--watch"
+          ]
         }
       ]
     },
@@ -83,30 +135,39 @@
       "name": "clobber",
       "description": "hard resets to HEAD of origin and cleans the local repo",
       "env": {
-        "BRANCH": "$(git branch --show-current)"
+        "BRANCH": "$(git branch --show-current)",
+        "HEAD_COMMIT": "$(git rev-parse --short HEAD)"
       },
       "steps": [
         {
-          "exec": "git checkout -b scratch",
-          "name": "save current HEAD in \"scratch\" branch"
+          "exec": "git checkout -B \"scratch-$HEAD_COMMIT\"",
+          "name": "save current HEAD in a \"scratch-<commit>\" branch"
         },
         {
-          "exec": "git checkout $BRANCH"
+          "exec": "git checkout \"$BRANCH\""
         },
         {
-          "exec": "git fetch origin",
+          "execArgs": [
+            "git",
+            "fetch",
+            "origin"
+          ],
           "name": "fetch latest changes from origin"
         },
         {
-          "exec": "git reset --hard origin/$BRANCH",
+          "exec": "git reset --hard \"origin/$BRANCH\"",
           "name": "hard reset to origin commit"
         },
         {
-          "exec": "git clean -fdx",
+          "execArgs": [
+            "git",
+            "clean",
+            "-fdx"
+          ],
           "name": "clean all untracked files"
         },
         {
-          "say": "ready to rock! (unpushed commits are under the \"scratch\" branch)"
+          "say": "ready to rock! (unpushed commits are under a \"scratch-<commit>\" branch)"
         }
       ],
       "condition": "git diff --exit-code > /dev/null"
@@ -116,7 +177,13 @@
       "description": "Perform API compatibility check against latest version",
       "steps": [
         {
-          "exec": "jsii-diff npm:$(node -p \"require('./package.json').name\") -k --ignore-file .compatignore || (echo \"\nUNEXPECTED BREAKING CHANGES: add keys such as 'removed:constructs.Node.of' to .compatignore to skip.\n\" && exit 1)"
+          "execArgs": [
+            "jsii-diff",
+            "npm:cdk-confluent-cloud-kafka-topic",
+            "-k",
+            "--ignore-file",
+            ".compatignore"
+          ]
         }
       ]
     },
@@ -134,7 +201,7 @@
       "description": "Synthesize project files",
       "steps": [
         {
-          "exec": "tsx --tsconfig tsconfig.dev.json .projenrc.ts"
+          "exec": "tsx --tsconfig test/tsconfig.json .projenrc.ts"
         },
         {
           "spawn": "install:homebrew"
@@ -146,7 +213,11 @@
       "description": "Generate API.md from .jsii manifest",
       "steps": [
         {
-          "exec": "jsii-docgen -o API.md"
+          "execArgs": [
+            "jsii-docgen",
+            "-o",
+            "API.md"
+          ]
         }
       ]
     },
@@ -177,6 +248,10 @@
         {
           "exec": "command -v brew >/dev/null 2>&1 || eval \"$(/home/linuxbrew/.linuxbrew/bin/brew shellenv 2>/dev/null || /opt/homebrew/bin/brew shellenv 2>/dev/null)\" && brew bundle"
         }
+      ],
+      "shell": [
+        "bash",
+        "-c"
       ]
     },
     "install": {
@@ -201,11 +276,21 @@
       "name": "install:homebrew",
       "steps": [
         {
-          "exec": "command -v brew >/dev/null 2>&1 || { NONINTERACTIVE=1 /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\" && eval \"$(/home/linuxbrew/.linuxbrew/bin/brew shellenv 2>/dev/null || /opt/homebrew/bin/brew shellenv 2>/dev/null)\"; }"
+          "say": "Skipping Homebrew: it does not install or run as root",
+          "condition": "[ \"$(id -u)\" = 0 ]"
         },
         {
-          "spawn": "homebrew:bundle"
+          "exec": "command -v brew >/dev/null 2>&1 || { NONINTERACTIVE=1 /bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\" && eval \"$(/home/linuxbrew/.linuxbrew/bin/brew shellenv 2>/dev/null || /opt/homebrew/bin/brew shellenv 2>/dev/null)\"; }",
+          "condition": "[ \"$(id -u)\" != 0 ]"
+        },
+        {
+          "spawn": "homebrew:bundle",
+          "condition": "[ \"$(id -u)\" != 0 ]"
         }
+      ],
+      "shell": [
+        "bash",
+        "-c"
       ]
     },
     "mise:trust": {
@@ -244,7 +329,14 @@
       "description": "Create js language bindings",
       "steps": [
         {
-          "exec": "jsii-pacmak -v --pack-command \"pnpm pack\" --target js"
+          "execArgs": [
+            "jsii-pacmak",
+            "-v",
+            "--pack-command",
+            "pnpm pack",
+            "--target",
+            "js"
+          ]
         }
       ]
     },
@@ -281,7 +373,11 @@
       },
       "steps": [
         {
-          "exec": "rm -fr dist"
+          "execArgs": [
+            "rm",
+            "-fr",
+            "dist"
+          ]
         },
         {
           "spawn": "bump"
@@ -295,7 +391,8 @@
         {
           "exec": "git diff --ignore-space-at-eol --exit-code"
         }
-      ]
+      ],
+      "condition": "git log --oneline -1 | grep -v \"chore(release):\" > /dev/null"
     },
     "test": {
       "name": "test",
@@ -337,7 +434,7 @@
         "BUMPFILE": "dist/version.txt",
         "RELEASETAG": "dist/releasetag.txt",
         "RELEASE_TAG_PREFIX": "",
-        "BUMP_PACKAGE": "commit-and-tag-version@^12"
+        "BUMP_PACKAGE": "commit-and-tag-version@^13"
       },
       "steps": [
         {
@@ -353,16 +450,48 @@
       },
       "steps": [
         {
-          "exec": "pnpm dlx npm-check-updates@18 --upgrade --target=minor --peer --no-deprecated --dep=dev,peer,prod,optional --filter=@nikovirtala/projen-constructs,@types/aws-lambda,@types/node,esbuild,jsii-diff,jsii-pacmak,projen,tsx,@aws-sdk/client-secrets-manager"
+          "execArgs": [
+            "pnpm",
+            "dlx",
+            "npm-check-updates@22",
+            "--upgrade",
+            "--target=minor",
+            "--peer",
+            "--no-deprecated",
+            "--dep=dev,prod,peer,optional",
+            "--filter=@nikovirtala/projen-constructs,@types/aws-lambda,@types/node,esbuild,jsii-diff,jsii-pacmak,projen,tsx,@aws-sdk/client-secrets-manager"
+          ]
         },
         {
           "exec": "pnpm i --no-frozen-lockfile"
         },
         {
-          "exec": "pnpm update @biomejs/biome @nikovirtala/projen-constructs @types/aws-lambda @types/node commit-and-tag-version esbuild jsii-diff jsii-docgen jsii-pacmak jsii-rosetta jsii projen tsx typescript vitest @aws-sdk/client-secrets-manager @vitest/coverage-v8 aws-cdk-lib constructs"
+          "execArgs": [
+            "pnpm",
+            "update",
+            "@biomejs/biome",
+            "@nikovirtala/projen-constructs",
+            "@types/aws-lambda",
+            "@types/node",
+            "commit-and-tag-version",
+            "esbuild",
+            "jsii-diff",
+            "jsii-docgen",
+            "jsii-pacmak",
+            "jsii-rosetta",
+            "jsii",
+            "projen",
+            "tsx",
+            "typescript",
+            "vitest",
+            "@aws-sdk/client-secrets-manager",
+            "@vitest/coverage-v8",
+            "aws-cdk-lib",
+            "constructs"
+          ]
         },
         {
-          "exec": "npx projen"
+          "exec": "pnpm exec projen"
         },
         {
           "spawn": "post-upgrade"
@@ -379,8 +508,5 @@
       ]
     }
   },
-  "env": {
-    "PATH": "$(pnpm -c exec \"node --print process.env.PATH\")"
-  },
-  "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run \"npx projen\"."
+  "//": "~~ Generated by projen. To modify, edit .projenrc.ts and run \"pnpm exec projen\"."
 }

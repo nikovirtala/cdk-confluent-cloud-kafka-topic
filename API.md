@@ -4,6 +4,8 @@
 
 ### ConfluentKafkaTopic <a name="ConfluentKafkaTopic" id="cdk-confluent-cloud-kafka-topic.ConfluentKafkaTopic"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 CDK Construct for creating and managing Kafka topics in Confluent Cloud.
 
 This construct uses a Lambda-backed custom resource to interact with the
@@ -71,6 +73,7 @@ Configuration properties for the Kafka topic.
 | **Name** | **Description** |
 | --- | --- |
 | <code><a href="#cdk-confluent-cloud-kafka-topic.ConfluentKafkaTopic.toString">toString</a></code> | Returns a string representation of this construct. |
+| <code><a href="#cdk-confluent-cloud-kafka-topic.ConfluentKafkaTopic.with">with</a></code> | Applies one or more mixins to this construct. |
 
 ---
 
@@ -81,6 +84,27 @@ public toString(): string
 ```
 
 Returns a string representation of this construct.
+
+##### `with` <a name="with" id="cdk-confluent-cloud-kafka-topic.ConfluentKafkaTopic.with"></a>
+
+```typescript
+public with(mixins: ...IMixin[]): IConstruct
+```
+
+Applies one or more mixins to this construct.
+
+Mixins are applied in order. The list of constructs is captured at the
+start of the call, so constructs added by a mixin will not be visited.
+Use multiple `with()` calls if subsequent mixins should apply to added
+constructs.
+
+###### `mixins`<sup>Required</sup> <a name="mixins" id="cdk-confluent-cloud-kafka-topic.ConfluentKafkaTopic.with.parameter.mixins"></a>
+
+- *Type:* ...constructs.IMixin[]
+
+The mixins to apply.
+
+---
 
 #### Static Functions <a name="Static Functions" id="Static Functions"></a>
 

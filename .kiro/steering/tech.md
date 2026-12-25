@@ -6,7 +6,7 @@ This project is **entirely managed by projen**. Key implications:
 
 - **DO NOT** manually edit generated files (package.json, tsconfig.json, etc.)
 - **ALL** configuration changes must be made in `.projenrc.ts`
-- After modifying `.projenrc.ts`, run `npx projen` to regenerate files
+- After modifying `.projenrc.ts`, run `pnpm exec projen` to regenerate files
 - Dependencies, scripts, and tooling are defined in `.projenrc.ts`, not package.json
 
 ## Build System
@@ -14,7 +14,7 @@ This project is **entirely managed by projen**. Key implications:
 - **Projen**: Project configuration and task management (`.projenrc.ts`)
 - **JSII**: Multi-language CDK construct compilation
 - **pnpm**: Package manager
-- **TypeScript**: Primary language (v5.9.3)
+- **TypeScript**: Primary language (v6.0.3, compiled with jsii ~6.0.3)
 - **esbuild**: Lambda function bundling
 
 ## Core Dependencies
@@ -32,8 +32,8 @@ This project is **entirely managed by projen**. Key implications:
 
 ## Runtime
 
-- **Node.js**: >= 24.11.1
-- **Lambda Runtime**: nodejs22.x on ARM64 architecture
+- **Node.js**: >= 26.13.1 (pinned in mise.toml), pnpm 12
+- **Lambda Runtime**: nodejs24.x on ARM64 architecture
 
 ## Common Commands
 
