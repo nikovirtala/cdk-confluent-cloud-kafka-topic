@@ -1,4 +1,5 @@
 import { AwsCdkConstructLibraryProject } from "@nikovirtala/projen-constructs";
+import { awscdk } from "projen";
 
 const project = new AwsCdkConstructLibraryProject({
     author: "Niko Virtala",
@@ -7,10 +8,10 @@ const project = new AwsCdkConstructLibraryProject({
     defaultReleaseBranch: "main",
     devDeps: ["@nikovirtala/projen-constructs", "@types/aws-lambda", "@types/node"],
     bundledDeps: ["@aws-sdk/client-secrets-manager"],
-    jsiiVersion: "~5.9.0",
+    lambdaOptions: { runtime: awscdk.LambdaRuntime.NODEJS_24_X },
     name: "cdk-confluent-cloud-kafka-topic",
     projenrcTs: true,
-    repositoryUrl: "https://github.com/niko.virtala/cdk-confluent-cloud-kafka-topic.git",
+    repositoryUrl: "https://github.com/nikovirtala/cdk-confluent-cloud-kafka-topic.git",
 
     // deps: [],                /* Runtime dependencies of this module. */
     // description: undefined,  /* The description is just a string that helps people understand the purpose of the package. */

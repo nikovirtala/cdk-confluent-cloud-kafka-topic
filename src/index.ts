@@ -240,7 +240,7 @@ export class ConfluentKafkaTopic extends Construct {
          * @see https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda.Function.html
          */
         const handler = new aws_lambda.Function(this, "Handler", {
-            runtime: aws_lambda.Runtime.NODEJS_22_X,
+            runtime: aws_lambda.Runtime.NODEJS_24_X,
             architecture: aws_lambda.Architecture.ARM_64,
             handler: "index.handler",
             code: aws_lambda.Code.fromAsset(path.join(__dirname, "..", "assets", "confluent-topic-handler.lambda")),
