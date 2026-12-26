@@ -19,8 +19,8 @@ This project is **entirely managed by projen**. Key implications:
 
 ## Core Dependencies
 
-- **aws-cdk-lib**: ^2.227.0 (peer dependency)
-- **constructs**: ^10.4.3 (peer dependency)
+- **aws-cdk-lib**: ^2.278.0 (peer dependency). The floor is set by `cdkVersion` in `.projenrc.ts`, which documents the rule for choosing it
+- **constructs**: ^10.8.1 (peer dependency)
 - **@aws-sdk/client-secrets-manager**: Bundled for Lambda runtime
 
 ## Development Tools
