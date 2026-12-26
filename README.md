@@ -8,6 +8,8 @@ AWS CDK construct for managing Kafka topics in Confluent Cloud.
 npm install cdk-confluent-cloud-kafka-topic
 ```
 
+The construct requires `aws-cdk-lib` ^2.278.0 and `constructs` ^10.8.1 as peer dependencies.
+
 ## Usage
 
 ### Basic example
