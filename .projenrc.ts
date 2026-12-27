@@ -4,7 +4,17 @@ import { awscdk } from "projen";
 const project = new AwsCdkConstructLibraryProject({
     author: "Niko Virtala",
     authorAddress: "niko.virtala@hey.com",
-    cdkVersion: "2.227.0",
+    /*
+     * Lowest aws-cdk-lib the package accepts (peerDependencies ^x and the version built and tested
+     * against). AWS publishes no end-of-life dates for aws-cdk-lib minors, so the rule is: the lowest
+     * version without a known advisory of moderate or higher severity, in aws-cdk-lib itself or in a
+     * dependency it bundles. To apply it, list the advisories at
+     * https://github.com/aws/aws-cdk/security/advisories, then run `npm audit --omit=dev` in a scratch
+     * project with only `aws-cdk-lib@<version>` installed, and take the lowest version that passes.
+     * Checked 2026-12-26: 2.278.0 (GHSA-vcrf-j523-4mrf fixed in 2.260.0, GHSA-h6j4-qpp7-q28p in
+     * 2.267.0, bundled minimatch GHSA-g3hv-75wg-m249 in 2.278.0; one low minimatch advisory remains).
+     */
+    cdkVersion: "2.278.0",
     defaultReleaseBranch: "main",
     devDeps: ["@nikovirtala/projen-constructs", "@types/aws-lambda", "@types/node"],
     bundledDeps: ["@aws-sdk/client-secrets-manager"],

@@ -48,7 +48,7 @@
     "@types/aws-lambda": "^8.10.166",
     "@types/node": "^24.19.5",
     "@vitest/coverage-v8": "^5",
-    "aws-cdk-lib": "2.227.0",
+    "aws-cdk-lib": "2.278.0",
     "commit-and-tag-version": "^13",
     "constructs": "10.8.1",
     "esbuild": "^0.28.2",
@@ -63,7 +63,7 @@
     "vitest": "^5"
   },
   "peerDependencies": {
-    "aws-cdk-lib": "^2.227.0",
+    "aws-cdk-lib": "^2.278.0",
     "constructs": "^10.8.1"
   },
   "dependencies": {
